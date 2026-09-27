@@ -1,0 +1,10 @@
+# PyTorch wheels are platform-specific. For a particular CUDA version, install
+# torch from https://pytorch.org first, then install this file.
+numpy>=2.0,<3
+pandas>=2.2,<3
+scipy>=1.14,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+tqdm>=4.66,<5
+torch>=2.5,<3
+chronos-forecasting==2.2.2
