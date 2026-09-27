@@ -12,12 +12,7 @@ Predicting anomalies before their onset enables early intervention but is challe
 
 ![Overview of CMAP](assets/framework.png)
 
-<details>
-<summary>Released implementation and manuscript consistency</summary>
-
-The abstract and framework above are reproduced from the supplied manuscript. The released implementation retains forecast discrepancy plus `0.3 * (1 - cosine_similarity(time_repr, freq_repr))`, uses the task encoder's time representation for global evidence, and blends the drift prior with a routed specialist in margin-only fusion. These differ from the manuscript framework's local score, global representation and fusion equation. Fusion uses full target-domain score distributions and is transductive, not strictly online. See [evaluation details](docs/evaluation.md).
-
-</details>
+See [Implementation and evaluation details](docs/evaluation.md).
 
 ## Train and Inference
 
