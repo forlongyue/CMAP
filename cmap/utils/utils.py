@@ -1,11 +1,11 @@
-﻿import argparse
+import argparse
 import numpy as np
 import pandas as pd
 import torch
 from torch.autograd import Variable
 from typing import Union
 #from skimage.util.shape import view_as_windows as viewW
-from metrics import reconstructed_probability_np
+from cmap.utils.metrics import reconstructed_probability_np
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

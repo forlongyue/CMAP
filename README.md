@@ -77,14 +77,16 @@ For stage-specific commands and external inputs, see [reproduction](docs/reprodu
 
 ## Repository map
 
+See [directory layout and migration](docs/directory_layout.md) for the new module commands and local regression checks. Run commands from the repository root.
+
 | Component | Files |
 | :--- | :--- |
-| Task backbone | `main.py`, `config.py` |
-| Data and paper recipe | `data_provider.py`, `paper_config.py` |
-| External evidence | `tsfm_features.py`, `tsfm_extract.py` |
-| Task score extraction | `rescore_backbone.py` |
-| Drift-aware fusion | `complementarity_router/`, `run_shift_router_ablation.py` |
-| Threshold evaluation | `threshold_selectors.py`, `tsfm_fusion_sweep.py` |
+| Task backbone | `cmap/models/main.py`, `cmap/config.py` |
+| Data and paper recipe | `cmap/data/data_provider.py`, `cmap/paper_config.py` |
+| External evidence | `cmap/scoring/tsfm_features.py`, `cmap/scoring/tsfm_extract.py` |
+| Task score extraction | `cmap/scoring/rescore_backbone.py` |
+| Drift-aware fusion | `cmap/fusion/complementarity_router/`, `cmap/fusion/run_shift_router_ablation.py` |
+| Threshold evaluation | `cmap/scoring/threshold_selectors.py`, `cmap/fusion/tsfm_fusion_sweep.py` |
 | Archived measurements | `reference_results/` |
 
 ## Licensing and attribution

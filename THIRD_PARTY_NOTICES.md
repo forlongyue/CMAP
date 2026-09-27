@@ -1,5 +1,9 @@
 # Third-party notices
 
+Source filenames below refer to the original layout. The files now reside
+under `cmap/models/`, `cmap/data/`, `cmap/scoring/` and `cmap/utils/`;
+configuration is under `cmap/`. Relocation does not change attribution.
+
 ## IGCL
 
 Parts of the prediction backbone and utilities are adapted from

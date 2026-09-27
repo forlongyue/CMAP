@@ -3,7 +3,7 @@ from pathlib import Path
 import ast, csv
 
 root=Path(__file__).resolve().parents[1]
-for name in ['main.py','tsfm_extract.py','rescore_backbone.py','paper_config.py',
+for name in ['cmap/models/main.py','cmap/scoring/tsfm_extract.py','cmap/scoring/rescore_backbone.py','cmap/paper_config.py',
              'docs/datasets_archived.md','THIRD_PARTY_NOTICES.md','requirements.txt']:
     assert (root/name).is_file(),name
 files=list(root.rglob('*.py'))

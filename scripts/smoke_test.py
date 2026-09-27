@@ -5,8 +5,8 @@ sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import torch
-import main as M
-import diagnose_score_components as D
+import cmap.models.main as M
+import cmap.scoring.diagnose_score_components as D
 
 def main():
     torch.manual_seed(0)

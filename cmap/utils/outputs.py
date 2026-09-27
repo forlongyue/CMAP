@@ -1,4 +1,4 @@
-﻿class VRAEOutput(object):
+class VRAEOutput(object):
     def __init__(self, best_TN, best_FP, best_FN, best_TP, best_precision, best_recall, best_fbeta, best_pr_auc,
                  best_roc_auc, best_cks, zs=None, z_infer_means=None, z_infer_stds=None, decs=None, dec_means=None,
                  dec_stds=None, kld_loss=None, nll_loss=None, min_valid_loss=None, training_time=None,

@@ -9,28 +9,28 @@ This release candidate has not yet passed a fresh-environment complete run.
 - `python -B scripts/smoke_test.py` passed CPU forward, backward, an optimizer step and local-score computation using synthetic software-test inputs. This is not an experimental result.
 - Removed SPOT import and unused POT wrapper; unchanged statistical threshold functions passed regression fixtures.
 - The archived `--use_spot` configuration flag is retained for compatibility but is not a supported POT evaluation path in this release.
-- `diagnose_score_components.py` is imported for shared helpers; its standalone historical RUNS list is not the paper reproduction entry point. Use `paper_config.py` and the staged runners.
+- `cmap/scoring/diagnose_score_components.py` is imported for shared helpers; its standalone historical RUNS list is not the paper reproduction entry point. Use `cmap/paper_config.py` and the staged runners.
 
 ## External inputs
 
 1. Obtain datasets under their original access terms. See `datasets_archived.md` for the archived directory contract; acquisition links and feature-selection details still need review.
 2. Place trusted dataset files under `utils/datasets/{train,test,test_label}/{DATASET}/`. Pickle input is only safe for trusted sources.
-3. The TSFM extractor downloads the pinned Chronos-T5-small revision in `paper_config.py`. Check model terms before use.
+3. The TSFM extractor downloads the pinned Chronos-T5-small revision in `cmap/paper_config.py`. Check model terms before use.
 
 ## Pipeline stages (pending end-to-end validation)
 
 ```bash
 # All paper datasets and three seeds; this is a long-running training job.
-bash run_train.sh
+bash scripts/run_train.sh
 
 # Frozen TSFM scores, whose on-disk contract is squared Mahalanobis.
-python tsfm_extract.py GECCO
+python -m cmap.scoring.tsfm_extract GECCO
 
 # Inspect supported checkpoint rescoring arguments.
-python rescore_backbone.py --help
+python -m cmap.scoring.rescore_backbone --help
 
 # After all required BASE/DEN and TSFM caches have been produced:
-python run_shift_router_ablation.py --jobs 1 --methods relative_joint_margin
+python -m cmap.fusion.run_shift_router_ablation --jobs 1 --methods relative_joint_margin
 ```
 
 The fusion stage requires all source-domain caches, not only GECCO. Trained checkpoints and per-point score caches will not be published; users must generate them locally from the datasets. The source-controlled archive contains aggregate result tables only. This is not data-free reproduction.

@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import random
 from math import pi
@@ -15,7 +15,7 @@ import copy
 
 possible_ratio = [0.01, 0.02, 0.03, 0.04, 0.05]
 possible_noise_dataset = ["MSL", "NAB"]
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 datasets_path = BASE_DIR / "utils" / "datasets"
 dataset2path = {
     "MSL": {},

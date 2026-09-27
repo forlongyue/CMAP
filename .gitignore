@@ -216,3 +216,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Local environment and private configuration
+.venv/
+.env
+.env.*
+
+# Model weights and score caches
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.pkl
+*.log
+*.db
+save_model/
+checkpoints/
+rescore_cache/
+score_cache/
+tsfm_scores/
+.hf_cache*/
+results/
+
+# Datasets
+/utils/datasets/

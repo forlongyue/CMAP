@@ -1,4 +1,4 @@
-﻿import logging
+import logging
 import os
 
 # The default level of logger is logging.INFO
