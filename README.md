@@ -25,6 +25,10 @@ The paper setting uses **h = 32**, **f = 4**, three seeds, and **no point adjust
 
 ## Method at a glance
 
+![CMAP manuscript framework](assets/framework.png)
+
+*Author-supplied manuscript framework, reproduced unchanged. The local score, global representation and fusion formula shown in this figure differ from the released implementation; the implementation details below describe the code.*
+
 | Evidence | Information source | Implementation terminology |
 | :--- | :--- | :--- |
 | Local | Forecast discrepancy + 0.3 × time-frequency representation discrepancy | BASE |
@@ -35,7 +39,6 @@ The released implementation retains the author-confirmed local score: forecast d
 
 Reference-score calibration is followed by KS distribution-shift estimation and margin-only, domain-level fusion. Fusion weights are computed from reference and unlabeled target score distributions; they are not per-timestamp adaptive weights. The use of a full target distribution is a transductive evaluation setting, not a strictly online deployment claim. The supplied PDF's fusion formula and global representation description still require reconciliation with the implementation; see [evaluation details](docs/evaluation.md).
 
-**Figure status:** the final editable framework and case-study assets must be checked against this source version before inclusion. Screenshots from chats are intentionally not used as publication figures.
 
 ## Archived results
 
@@ -48,6 +51,16 @@ These are rounded values from the ordinary-Mahalanobis `relative_joint_margin` r
 **Evaluation qualification:** F1 (%) uses the test-best selection among 39 candidate thresholds. This is a candidate-oracle benchmark, **not** a label-free deployed threshold. Weight fitting and threshold selection have different label-access assumptions; see [evaluation details](docs/evaluation.md).
 
 ## Getting started
+
+### Qualitative case study
+
+<p align="center">
+  <img src="assets/case_study.png" alt="Author-supplied four-segment anomaly prediction case study" width="850">
+</p>
+
+*Author-supplied four-segment visualization, reproduced unchanged. Dataset/channel identification and the displayed score/threshold scaling have not been independently verified for this release; this image is not a raw-score export or evidence of a shared native threshold between methods.*
+
+### Installation
 
 Install an appropriate PyTorch build for your platform, then install the remaining dependencies:
 
