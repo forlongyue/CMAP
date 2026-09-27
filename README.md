@@ -1,98 +1,139 @@
-<div align="center">
+# Unsupervised Multivariate Time-Series Anomaly Prediction Using Cross-Domain Multi-View Evidence
 
-# CMAP
+## CMAP
 
-### Unsupervised Multivariate Time-Series Anomaly Prediction Using Cross-Domain Multi-View Evidence
+This repository contains the implementation of **CMAP** for unsupervised multivariate time-series anomaly prediction.
 
 Zhengyu Li · Yan Qiao · Jingwei Zhang · Meng Li  
 Hefei University of Technology
 
-**Anticipating future anomalies through complementary normality evidence.**
+[Overview](#overview-of-cmap) · [Train and Inference](#train-and-inference) · [Experiments](#experiments) · [Acknowledgement](#acknowledgement)
 
-[Method](#method-at-a-glance) · [Results](#archived-results) · [Reproduction](docs/reproduction.md) · [Protocol](docs/evaluation.md)
+## Summary
 
-</div>
+CMAP combines three complementary evidence views: forecast-behavior discrepancy, task-specific representation density, and frozen foundation-model representation density. Calibrated scores are combined through drift-aware, domain-level fusion to assess future anomaly risk.
 
-> **Research code release.** Source files and archived results are provided. Local smoke tests passed; a clean-environment end-to-end reproduction has not yet been completed. No conference acceptance is claimed. Trained checkpoints and per-point score caches are not distributed.
+Given a history window ending at time `t`, the task is to predict whether an anomaly occurs in the next four timestamps. The released setting uses a look-back window of **32**, prediction horizon **4**, three random seeds, and **no point adjustment**.
 
-## Predicting anomalies, not detecting the present
+## Overview of CMAP
 
-Given a multivariate history window ending at time `t`, CMAP scores whether an anomaly will occur in the next four timestamps:
+![CMAP framework](assets/framework.png)
 
-`history: x[t-31 : t]` → `future target: any anomaly in x[t+1 : t+4]`.
+*Manuscript framework, reproduced unchanged. Its local score, global representation and fusion formula differ from the released implementation; the code-specific definitions below apply to this repository.*
 
-The paper setting uses **h = 32**, **f = 4**, three seeds, and **no point adjustment**.
+| Evidence view | Released implementation |
+| :--- | :--- |
+| Local | Forecast discrepancy + 0.3 × time-frequency representation discrepancy |
+| Global | Density scoring of the task-specific time representation |
+| External | Density scoring of frozen Chronos-T5-small representations |
 
-## Method at a glance
+The local representation discrepancy is `1 - cosine_similarity(time_repr, freq_repr)`. Reference-score calibration and KS distribution-shift estimation precede margin-only, domain-level fusion. Weights use reference and unlabeled target score distributions: this is a **transductive setting**, not a strictly online deployment claim. See [implementation and evaluation details](docs/evaluation.md).
 
-![CMAP manuscript framework](assets/framework.png)
+## Train and Inference
 
-*Author-supplied manuscript framework, reproduced unchanged. The local score, global representation and fusion formula shown in this figure differ from the released implementation; the implementation details below describe the code.*
+### 1. Environment
 
-| Evidence | Information source | Implementation terminology |
-| :--- | :--- | :--- |
-| Local | Forecast discrepancy + 0.3 × time-frequency representation discrepancy | BASE |
-| Global | Task-specific representation density | DEN |
-| External | Frozen Chronos-T5-small representation density | TSFM |
+Install a suitable PyTorch build for your platform, then install the dependencies:
 
-The released implementation retains the author-confirmed local score: forecast discrepancy plus `0.3 * (1 - cosine_similarity(time_repr, freq_repr))`. No algorithm code was changed to match a simplified manuscript formula.
+```bash
+python -m venv .venv
+# Activate the virtual environment before continuing.
+python -m pip install -r requirements.txt
+python -B scripts/check_release.py
+python -B scripts/smoke_test.py
+```
 
-Reference-score calibration is followed by KS distribution-shift estimation and margin-only, domain-level fusion. Fusion weights are computed from reference and unlabeled target score distributions; they are not per-timestamp adaptive weights. The use of a full target distribution is a transductive evaluation setting, not a strictly online deployment claim. The supplied PDF's fusion formula and global representation description still require reconciliation with the implementation; see [evaluation details](docs/evaluation.md).
+`requirements-lock.txt` records the archived environment. Local smoke tests passed, but a clean-environment end-to-end reproduction has not been completed.
 
+### 2. Data preparation
 
-## Archived results
+Obtain the datasets under their original access terms and follow the [dataset directory specification](docs/datasets_archived.md). Dataset files belong under `utils/datasets/{train,test,test_label}/{DATASET}/` at the repository root.
 
-These are rounded values from the ordinary-Mahalanobis `relative_joint_margin` rows in [the archived results](reference_results/shift_router_ablation_results.csv), not a new reproduction.
+Raw datasets, trained checkpoints and per-point score caches are **not distributed**. Generate checkpoints and caches locally. Chronos weights are obtained separately under upstream terms.
+
+### 3. Training
+
+Run from the repository root. The following launchers train the configured datasets and seeds; these are full training jobs, not quick tests.
+
+**Linux / Bash**
+
+```bash
+bash scripts/run_train.sh
+```
+
+**Windows / PowerShell**
+
+```powershell
+powershell -File scripts/run_train.ps1
+```
+
+### 4. Scoring and fusion
+
+```bash
+# Inspect checkpoint rescoring options.
+python -m cmap.scoring.rescore_backbone --help
+
+# Example: extract frozen-model scores for GECCO.
+python -m cmap.scoring.tsfm_extract GECCO
+
+# Run only after producing all required source-domain and target caches.
+python -m cmap.fusion.run_shift_router_ablation --jobs 1 --methods relative_joint_margin
+```
+
+The fusion stage needs all required source-domain caches, not just GECCO. See the [reproduction guide](docs/reproduction.md) for prerequisites and the [directory guide](docs/directory_layout.md) for module entry points.
+
+## Experiments
+
+### 1. Quantitative results
+
+Archived anomaly-prediction F1 (%), from the ordinary-Mahalanobis `relative_joint_margin` rows in the [result table](reference_results/shift_router_ablation_results.csv):
 
 | SWaT | SMD | GECCO | PSM | SWAN | MSL | SMAP | Macro |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 76.74 | 44.07 | 42.00 | 51.10 | 72.67 | 31.84 | 25.22 | **49.09** |
 
-**Evaluation qualification:** F1 (%) uses the test-best selection among 39 candidate thresholds. This is a candidate-oracle benchmark, **not** a label-free deployed threshold. Weight fitting and threshold selection have different label-access assumptions; see [evaluation details](docs/evaluation.md).
+These are archived results, not a new reproduction. F1 uses test-best selection among **39 candidate thresholds**: a candidate-oracle benchmark, not a label-free deployed threshold. See the [evaluation protocol](docs/evaluation.md).
 
-## Getting started
-
-### Qualitative case study
+### 2. Visualizations of Anomaly Prediction
 
 <p align="center">
-  <img src="assets/case_study.png" alt="Author-supplied four-segment anomaly prediction case study" width="850">
+  <img src="assets/case_study.png" alt="Four-segment anomaly prediction case study" width="850">
 </p>
 
-*Author-supplied four-segment visualization, reproduced unchanged. Dataset/channel identification and the displayed score/threshold scaling have not been independently verified for this release; this image is not a raw-score export or evidence of a shared native threshold between methods.*
+*Author-supplied visualization, reproduced unchanged. Dataset/channel identification and displayed score/threshold scaling have not been independently verified for this release. This is not a raw-score export or evidence of a shared native threshold between methods.*
 
-### Installation
+### 3. Archived ablation outputs
 
-Install an appropriate PyTorch build for your platform, then install the remaining dependencies:
+The [reference_results](reference_results/) directory contains aggregate ablation results and fusion-weight tables, not model checkpoints or per-point score caches. These files are historical outputs; complete reproduction remains to be validated.
 
-```bash
-python -m venv .venv
-# Activate the environment using your platform's standard command.
-python -m pip install -r requirements.txt
-python scripts/check_release.py
+## Repository Structure
+
+```text
+CMAP/
+├── cmap/                 # Model, data, scoring, fusion and utilities
+├── scripts/              # Training launchers and software checks
+├── docs/                 # Reproduction and evaluation protocol
+├── assets/               # Framework and case-study figures
+├── reference_results/    # Aggregate archived outputs
+├── licenses/             # Third-party license texts
+├── requirements.txt
+├── requirements-lock.txt
+├── LICENSE
+└── THIRD_PARTY_NOTICES.md
 ```
 
-`requirements-lock.txt` records the archived environment; it is not a claim of cross-platform compatibility. The check above performs static/package checks only. Raw data, model checkpoints, and score caches are not distributed in this candidate.
+## Acknowledgement
 
-For stage-specific commands and external inputs, see [reproduction](docs/reproduction.md). Do not treat successful static checks as successful training or numerical reproduction.
+Parts of the backbone and utilities are adapted from [IGCL](https://github.com/zhkai/IGCL), with permission from Kai Zhao. We acknowledge the following work:
 
-## Repository map
+Kai Zhao, Zhihao Zhuang, Chenjuan Guo, Hao Miao, Christian S. Jensen, Yunyao Cheng, and Bin Yang. **Unsupervised Time Series Anomaly Prediction with Importance-based Generative Contrastive Learning.** KDD 2025. [Paper](https://doi.org/10.1145/3711896.3737174).
 
-See [directory layout and migration](docs/directory_layout.md) for the new module commands and local regression checks. Run commands from the repository root.
+We also acknowledge [Graph WaveNet](https://github.com/nnzhan/Graph-WaveNet) and [RobustAutoencoder](https://github.com/zc8340311/RobustAutoencoder). Attribution and retained notices are provided in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-| Component | Files |
-| :--- | :--- |
-| Task backbone | `cmap/models/main.py`, `cmap/config.py` |
-| Data and paper recipe | `cmap/data/data_provider.py`, `cmap/paper_config.py` |
-| External evidence | `cmap/scoring/tsfm_features.py`, `cmap/scoring/tsfm_extract.py` |
-| Task score extraction | `cmap/scoring/rescore_backbone.py` |
-| Drift-aware fusion | `cmap/fusion/complementarity_router/`, `cmap/fusion/run_shift_router_ablation.py` |
-| Threshold evaluation | `cmap/scoring/threshold_selectors.py`, `cmap/fusion/tsfm_fusion_sweep.py` |
-| Archived measurements | `reference_results/` |
+## License
 
-## Licensing and attribution
-
-CMAP is released under the [MIT License](LICENSE), with third-party notices retained separately. Parts of the backbone and utilities are adapted from [IGCL](https://github.com/zhkai/IGCL), with permission from Kai Zhao. We acknowledge IGCL and its [KDD 2025 paper](https://doi.org/10.1145/3711896.3737174), as well as Graph WaveNet and RobustAutoencoder. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and licenses. Dataset and pretrained-weight terms are separate from the code license.
+The code is released under the [MIT License](LICENSE), with third-party notices retained separately. Dataset and pretrained-model terms remain separate from the project license.
 
 ## Citation
 
-Title and author order follow the author-supplied PDF. Public paper URL and citation metadata remain pending confirmation. No fabricated DOI, venue status, or placeholder BibTeX is provided.
+The project title and author order are listed above. Public paper URL and formal citation metadata will be added once confirmed. No conference acceptance is claimed.
