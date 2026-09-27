@@ -24,25 +24,12 @@ The abstract and framework above are reproduced from the supplied manuscript. Th
 
 ## Train and Inference
 
-Run commands from the repository root. Install a suitable PyTorch build and the remaining dependencies, and prepare data following the [reproduction guide](docs/reproduction.md).
-
 ```bash
-python -m pip install -r requirements.txt
-
-# Train all configured datasets and seeds (full training).
+pip install -r requirements.txt
 bash scripts/run_train.sh
-
-# Inspect task-backbone scoring options.
-python -m cmap.scoring.rescore_backbone --help
-
-# Example of frozen-model score extraction.
-python -m cmap.scoring.tsfm_extract GECCO
-
-# Fuse after all required source-domain and target score caches are generated.
-python -m cmap.fusion.run_shift_router_ablation --jobs 1 --methods relative_joint_margin
 ```
 
-On Windows, use `powershell -File scripts/run_train.ps1` for training. Raw datasets, trained checkpoints and per-point score caches are not included. Local smoke tests passed; complete clean-environment reproduction remains unverified. The GECCO command alone does not generate all caches required for fusion.
+See [Reproduction Guide](docs/reproduction.md) for data preparation and inference.
 
 ## Experiments
 
