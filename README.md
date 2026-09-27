@@ -12,8 +12,6 @@ Predicting anomalies before their onset enables early intervention but is challe
 
 ![Overview of CMAP](assets/framework.png)
 
-See [Implementation and evaluation details](docs/evaluation.md).
-
 ## Train and Inference
 
 ```bash
