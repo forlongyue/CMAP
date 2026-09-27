@@ -53,6 +53,6 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 ## Acknowledgement
 
-Parts of the backbone and utilities are adapted from [IGCL](https://github.com/zhkai/IGCL), with permission from Kai Zhao. We acknowledge Kai Zhao et al., **Unsupervised Time Series Anomaly Prediction with Importance-based Generative Contrastive Learning**, KDD 2025 ([paper](https://doi.org/10.1145/3711896.3737174)). We also acknowledge [Graph WaveNet](https://github.com/nnzhan/Graph-WaveNet) and [RobustAutoencoder](https://github.com/zc8340311/RobustAutoencoder).
+We thank [IGCL](https://github.com/zhkai/IGCL) ([paper](https://doi.org/10.1145/3711896.3737174)), [Graph WaveNet](https://github.com/nnzhan/Graph-WaveNet), and [RobustAutoencoder](https://github.com/zc8340311/RobustAutoencoder) for their code. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 The code is released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for retained attribution and third-party license notices. Dataset and pretrained-model terms are separate.
