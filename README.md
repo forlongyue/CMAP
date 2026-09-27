@@ -4,9 +4,6 @@
 
 This repository contains code for the paper, **Unsupervised Multivariate Time-Series Anomaly Prediction Using Cross-Domain Multi-View Evidence**.
 
-Zhengyu Li · Yan Qiao · Jingwei Zhang · Meng Li  
-Hefei University of Technology
-
 ## Abstract
 
 Predicting anomalies before their onset enables early intervention but is challenging because precursors are often subtle, unlabeled, and domain-dependent. Existing methods often learn dataset-specific patterns from a single perspective, limiting their ability to generalize across heterogeneous time-series domains. We propose CMAP, an unsupervised framework that captures precursor evidence from three complementary views: Local evidence captures local variations that may evolve into future anomalies; global evidence captures the deviation precursor from normal patterns; and external evidence uses a frozen time-series foundation model to identify the precursor by leveraging external pretrained knowledge. An adaptive fusion mechanism adjusts the weights of the three views, enabling CMAP to capture anomaly precursors across diverse domains. Experiments on seven public datasets show that CMAP performs consistently well across all datasets, improving the average F1-score by 6.89 percentage points over the strongest baseline and demonstrating robust generalization across heterogeneous domains. Ablation studies confirm the contributions of all three views and the adaptive fusion mechanism. Code is available at https://github.com/forlongyue/CMAP.
