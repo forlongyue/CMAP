@@ -51,6 +51,8 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 ## Acknowledgement
 
+I sincerely thank my supervisor, Yan Qiao, for their guidance and support throughout this work.
+
 We thank [IGCL](https://github.com/zhkai/IGCL) ([paper](https://doi.org/10.1145/3711896.3737174)), [Graph WaveNet](https://github.com/nnzhan/Graph-WaveNet), and [RobustAutoencoder](https://github.com/zc8340311/RobustAutoencoder) for their code. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 The code is released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for retained attribution and third-party license notices. Dataset and pretrained-model terms are separate.
