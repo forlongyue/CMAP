@@ -53,12 +53,20 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 The protocol behind Table 1 fixes the operating threshold by test-best F1 over 39 candidates (see Section 1). Because that selection is threshold-dependent and oracle-assisted, we report two additional analyses on the same predictions, datasets and seeds. Neither depends on a single threshold choice.
 
-**ROC-AUC (threshold-free).** Computed over all prediction windows of each dataset, then averaged over the seven datasets.
+**ROC-AUC (threshold-free).** Computed over all prediction windows of each dataset. Per-dataset values and their unweighted mean:
 
-| Method | ROC-AUC |
-| --- | --- |
-| CMAP | **71.3** |
-| A2P (strongest baseline) | 65.9 |
+| Dataset | CMAP | A2P (strongest baseline) |
+| --- | --- | --- |
+| SWaT | 83.32 | 82.74 |
+| SMD | 80.62 | 82.37 |
+| GECCO | 56.44 | 59.79 |
+| PSM | 70.23 | 68.81 |
+| SWAN | 68.53 | 67.98 |
+| MSL | 72.32 | 59.41 |
+| SMAP | 61.88 | 39.87 |
+| Mean | **70.5** | **65.85** |
+
+CMAP is higher on five of the seven datasets and on the mean. Per-dataset values are archived in [`reference_results/roc_auc_by_dataset.csv`](reference_results/roc_auc_by_dataset.csv).
 
 **F1 at matched false-alarm rates.** For each dataset and each target FAR in {1%, 5%, 10%, 20%, 30%}, the operating threshold is the score quantile that yields that alarm rate, taken over the target score distribution; no labels are used to place it. F1 is measured on the same windows and averaged over the seven datasets.
 

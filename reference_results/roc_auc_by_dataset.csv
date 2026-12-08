@@ -1,0 +1,8 @@
+dataset,cmap_roc_auc,a2p_roc_auc
+SWaT,83.32,82.74
+SMD,80.62,82.37
+GECCO,56.44,59.79
+PSM,70.23,68.81
+SWAN,68.53,67.98
+MSL,72.32,59.41
+SMAP,61.88,39.87
