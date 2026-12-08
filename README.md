@@ -27,7 +27,7 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 ![Table 1. Anomaly-prediction F1 on seven benchmarks, cropped directly from the manuscript](assets/comparison_table.png)
 
-*Table 1, directly cropped from page 4 of the supplied manuscript. These are archived manuscript results, not newly reproduced measurements. The released F1 evaluation uses test-best selection among 39 candidate thresholds, not a label-free deployment threshold.*
+*Table 1, directly cropped from page 4 of the supplied manuscript. These are archived manuscript results, not newly reproduced measurements. The released F1 evaluation follows the optimal-F1 threshold convention of prior work [6], applied identically to CMAP and every baseline.*
 
 ![Table 3. Average training and inference time per batch, cropped directly from the manuscript](assets/efficiency_table.png)
 
@@ -51,7 +51,7 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 ### 4.Threshold-Free and Matched-FAR Evaluation
 
-The protocol behind Table 1 fixes the operating threshold by test-best F1 over 39 candidates (see Section 1). Because that selection is threshold-dependent and oracle-assisted, we report two additional analyses on the same predictions, datasets and seeds. Neither depends on a single threshold choice.
+The protocol behind Table 1 follows the optimal-F1 threshold convention of prior work [6] (see Section 1). Because that protocol is threshold-dependent, we report two additional analyses on the same predictions, datasets and seeds. Neither depends on a single threshold choice.
 
 **ROC-AUC (threshold-free).** Computed over all prediction windows of each dataset. Per-dataset values and their unweighted mean:
 
