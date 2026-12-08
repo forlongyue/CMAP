@@ -1,0 +1,6 @@
+scope,method,metric,far_1,far_5,far_10,far_20,far_30
+mean_over_7_datasets,CMAP,f1,32.05,39.28,43.04,46.44,48.03
+mean_over_7_datasets,A2P,f1,30.55,37.42,39.51,42.71,44.44
+mean_over_7_datasets,difference,f1,1.50,1.86,3.53,3.73,3.59
+mean_over_7_datasets,CMAP,roc_auc,71.3,,,,
+mean_over_7_datasets,A2P,roc_auc,65.9,,,,

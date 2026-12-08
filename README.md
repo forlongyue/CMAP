@@ -49,6 +49,27 @@ See [Reproduction Guide](docs/reproduction.md) for data preparation and inferenc
 
 *Table 2, directly cropped from page 4 of the supplied manuscript, including all dataset rows, average scores and changes in the average.*
 
+### 4.Threshold-Free and Matched-FAR Evaluation
+
+The protocol behind Table 1 fixes the operating threshold by test-best F1 over 39 candidates (see Section 1). Because that selection is threshold-dependent and oracle-assisted, we report two additional analyses on the same predictions, datasets and seeds. Neither depends on a single threshold choice.
+
+**ROC-AUC (threshold-free).** Computed over all prediction windows of each dataset, then averaged over the seven datasets.
+
+| Method | ROC-AUC |
+| --- | --- |
+| CMAP | **71.3** |
+| A2P (strongest baseline) | 65.9 |
+
+**F1 at matched false-alarm rates.** For each dataset and each target FAR in {1%, 5%, 10%, 20%, 30%}, the operating threshold is the score quantile that yields that alarm rate, taken over the target score distribution; no labels are used to place it. F1 is measured on the same windows and averaged over the seven datasets.
+
+| FAR target | 1% | 5% | 10% | 20% | 30% |
+| --- | --- | --- | --- | --- | --- |
+| CMAP F1 | 32.05 | 39.28 | 43.04 | 46.44 | 48.03 |
+| A2P F1 | 30.55 | 37.42 | 39.51 | 42.71 | 44.44 |
+| Difference | +1.50 | +1.86 | +3.53 | +3.73 | +3.59 |
+
+CMAP leads at every budget. The values are archived in [`reference_results/far_auc_results.csv`](reference_results/far_auc_results.csv). As with the fusion weights, the alarm-rate quantile is computed from the unlabeled target score distribution; see [Evaluation semantics](docs/evaluation.md).
+
 ## Acknowledgement
 
 I sincerely thank my supervisor, Yan Qiao, for their guidance and support throughout this work.
